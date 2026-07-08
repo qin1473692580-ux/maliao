@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>马里奥闯关 · MALIAO BROS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍄</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍄 马里奥闯关</h1>
+    <div class="sub">网页版 · 键盘操作 · 共 3 关 · 纯 Canvas 实现</div>
+  </header>
+
+  <div id="wrap">
+    <canvas id="game" width="960" height="480"></canvas>
+  </div>
+
+  <div class="controls">
+    <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 移动</span>
+    <span><kbd>空格</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> 跳跃（长按更高）</span>
+    <span><kbd>Shift</kbd> 加速跑</span>
+    <span><kbd>P</kbd> 暂停</span>
+    <span><kbd>M</kbd> 静音</span>
+    <span><kbd>R</kbd> 重玩本关</span>
+  </div>
+
+  <footer>原创像素绘制与音效，无任何外部素材 · 直接打开本页面即可游玩</footer>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
