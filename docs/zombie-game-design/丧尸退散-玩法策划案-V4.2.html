@@ -1,0 +1,735 @@
+<title>《丧尸退散！》玩法策划案</title>
+<style>
+  :root {
+    --bg: #f5f2e8;
+    --bg-raise: #fdfbf4;
+    --ink: #26241c;
+    --ink-2: #5d594a;
+    --ink-3: #8a8471;
+    --line: #ddd6c2;
+    --gold: #b07d10;
+    --gold-strong: #8a6008;
+    --gold-soft: #f3e3bb;
+    --green: #3e7c4f;
+    --green-soft: #e2ecdd;
+    --red: #b2453e;
+    --red-soft: #f4e0dc;
+    --purple: #6d4d8c;
+    --purple-soft: #eae2f1;
+    --shadow: 0 1px 2px rgba(60, 50, 20, .06), 0 8px 24px rgba(60, 50, 20, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171c16;
+      --bg-raise: #20261f;
+      --ink: #ece7d5;
+      --ink-2: #b3ac93;
+      --ink-3: #7d7761;
+      --line: #38402f;
+      --gold: #d9a83a;
+      --gold-strong: #ecc46a;
+      --gold-soft: #3a3115;
+      --green: #7cb389;
+      --green-soft: #26332a;
+      --red: #d97f74;
+      --red-soft: #3d2523;
+      --purple: #b193cf;
+      --purple-soft: #322740;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171c16; --bg-raise: #20261f; --ink: #ece7d5; --ink-2: #b3ac93; --ink-3: #7d7761;
+    --line: #38402f; --gold: #d9a83a; --gold-strong: #ecc46a; --gold-soft: #3a3115;
+    --green: #7cb389; --green-soft: #26332a; --red: #d97f74; --red-soft: #3d2523;
+    --purple: #b193cf; --purple-soft: #322740;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f2e8; --bg-raise: #fdfbf4; --ink: #26241c; --ink-2: #5d594a; --ink-3: #8a8471;
+    --line: #ddd6c2; --gold: #b07d10; --gold-strong: #8a6008; --gold-soft: #f3e3bb;
+    --green: #3e7c4f; --green-soft: #e2ecdd; --red: #b2453e; --red-soft: #f4e0dc;
+    --purple: #6d4d8c; --purple-soft: #eae2f1;
+    --shadow: 0 1px 2px rgba(60, 50, 20, .06), 0 8px 24px rgba(60, 50, 20, .07);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 48px 24px 96px; }
+
+  /* ===== 封面 ===== */
+  .cover { padding: 8px 0 40px; border-bottom: 3px solid var(--ink); }
+  .cover .doc-kind {
+    font-size: 13px; letter-spacing: .35em; color: var(--ink-3);
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .cover h1 {
+    margin: 0 0 6px;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.15;
+    letter-spacing: .02em;
+    font-weight: 900;
+    text-wrap: balance;
+  }
+  .cover h1 .bang { color: var(--gold); }
+  .cover .en {
+    font-size: 15px; font-weight: 700; letter-spacing: .5em;
+    color: var(--gold); margin-bottom: 20px; text-transform: uppercase;
+  }
+  .cover .tagline { font-size: 19px; color: var(--ink-2); max-width: 40em; margin: 0 0 30px; }
+  .cover .tagline strong { color: var(--ink); }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px; background: var(--line); border: 1px solid var(--line);
+  }
+  .meta-grid > div { background: var(--bg-raise); padding: 12px 16px; }
+  .meta-grid dt { font-size: 12px; color: var(--ink-3); letter-spacing: .1em; margin-bottom: 2px; }
+  .meta-grid dd { margin: 0; font-size: 14.5px; font-weight: 600; }
+
+  /* ===== 章节骨架 ===== */
+  section { margin-top: 64px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 26px; }
+  .sec-head .no {
+    font-size: 14px; font-weight: 800; color: var(--gold);
+    letter-spacing: .08em; font-variant-numeric: tabular-nums;
+  }
+  .sec-head h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: .02em; }
+  h3 { font-size: 18.5px; margin: 34px 0 12px; font-weight: 750; }
+  h3 .tag { font-size: 12px; color: var(--gold-strong); background: var(--gold-soft); border-radius: 3px; padding: 2px 8px; margin-left: 10px; font-weight: 700; vertical-align: 2px; letter-spacing: .05em;}
+  p { margin: 0 0 14px; max-width: 46em; }
+  p.lede { font-size: 17.5px; color: var(--ink-2); }
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--gold-strong); font-weight: 650; }
+  ul, ol { margin: 0 0 16px; padding-left: 1.4em; max-width: 44em; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--gold); font-weight: 700; }
+
+  /* ===== 组件 ===== */
+  .callout {
+    background: var(--bg-raise); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+    padding: 16px 20px; margin: 20px 0; box-shadow: var(--shadow); max-width: 46em;
+  }
+  .callout .cap { font-size: 12.5px; letter-spacing: .18em; color: var(--gold-strong); font-weight: 800; margin-bottom: 6px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .tablewrap { overflow-x: auto; margin: 18px 0 8px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; background: var(--bg-raise); }
+  th {
+    text-align: left; font-size: 12.5px; letter-spacing: .1em; color: var(--ink-3);
+    font-weight: 700; padding: 10px 14px; border-bottom: 2px solid var(--line);
+    white-space: nowrap; background: var(--bg-raise);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td .sub { color: var(--ink-3); font-size: 13px; display: block; }
+
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+  .pill.gold { background: var(--gold-soft); color: var(--gold-strong); }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); }
+
+  /* 循环流程条 */
+  .loop { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 18px 0 6px; }
+  .loop .step {
+    flex: 1 1 120px; min-width: 118px; background: var(--bg-raise); border: 1px solid var(--line);
+    border-top: 3px solid var(--gold); padding: 10px 12px; box-shadow: var(--shadow);
+  }
+  .loop .step b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  .loop .step span { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; display: block; }
+  .loop .arr { align-self: center; color: var(--gold); font-weight: 900; font-size: 18px; }
+  .loop.green .step { border-top-color: var(--green); }
+  .loop.green .arr { color: var(--green); }
+  .loop.purple .step { border-top-color: var(--purple); }
+  .loop.purple .arr { color: var(--purple); }
+
+  /* 贪婪值仪表 */
+  .greedbar { margin: 20px 0 8px; max-width: 46em; }
+  .greedbar .bar {
+    height: 26px; border: 1px solid var(--line); display: flex; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .greedbar .seg { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; letter-spacing: .05em; }
+  .greedbar .s1 { background: var(--green-soft); color: var(--green); }
+  .greedbar .s2 { background: var(--gold-soft); color: var(--gold-strong); }
+  .greedbar .s3 { background: color-mix(in srgb, var(--gold-soft) 55%, var(--red-soft)); color: var(--gold-strong); }
+  .greedbar .s4 { background: var(--red-soft); color: var(--red); }
+  .greedbar .legend { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); margin-top: 5px; }
+
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0; }
+  .card { background: var(--bg-raise); border: 1px solid var(--line); padding: 16px 18px; box-shadow: var(--shadow); }
+  .card h4 { margin: 0 0 8px; font-size: 15.5px; }
+  .card p, .card ul { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+  .card ul { padding-left: 1.3em; }
+  .card .verdict { font-size: 13px; font-weight: 700; }
+  .verdict.bad { color: var(--red); }
+  .verdict.good { color: var(--green); }
+
+  .footer-note { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+  .footer-note a { color: var(--ink-2); }
+
+  @media (max-width: 560px) {
+    .page { padding: 32px 16px 72px; }
+    .sec-head h2 { font-size: 22px; }
+  }
+</style>
+
+<div class="page">
+
+  <!-- ================= 封面 ================= -->
+  <header class="cover">
+    <div class="doc-kind">游戏玩法策划案 · V4.2 · 供评审</div>
+    <h1>丧尸退散<span class="bang">！</span></h1>
+    <div class="en">ZOMBIE, BEGONE!</div>
+    <p class="tagline">核弹危机之后，世界沦为焦土，好莱坞 B 级片风的丧尸占了金花婆婆的公寓楼——<strong>不交租，还啃家具</strong>。八旬包租婆手提传家平底锅、怀揣符咒桃木剑，挨家挨户收租驱邪。丧尸倒下必掉物资箱，但每个箱子都可能<strong>藏着尸</strong>——"翻不翻"是每 10 秒一次的心跳决策。<strong>全程主动操作、单局 60–90 秒，不做挂机——爽感只给在线的人。</strong></p>
+    <dl class="meta-grid">
+      <div><dt>目标用户</dt><dd>20–45 岁</dd></div>
+      <div><dt>品类</dt><dd>数值成长 × 轻肉鸽 × 推运气</dd></div>
+      <div><dt>平台</dt><dd>抖音小游戏（竖屏）</dd></div>
+      <div><dt>变现</dt><dd>激励式广告（全自愿）</dd></div>
+      <div><dt>单局时长</dt><dd>60–90 秒 / 关</dd></div>
+      <div><dt>操作</dt><dd>单指拖动 + 点按开箱</dd></div>
+      <div><dt>备选名</dt><dd>《末日收租婆》《别啃我的楼！》</dd></div>
+    </dl>
+    <div class="callout" style="margin-top:20px">
+      <div class="cap">修订记录</div>
+      <p><strong>V1.1：</strong>修正核心架构——跨关数值成长是主干，局内决策是可跳过的成长加速器（02 / 03 / 07 节）。<br><strong>V1.2：</strong>补充玩家评论调研（01 节末尾），据此新增六项优化：广告三原则、离线开箱、卡关明码标价、败北读秒、战报卡、UGC 复刻关。<br><strong>V1.3：</strong>①社交攀比升级为完整系统：榜单矩阵、挑战书、帮开一箱、称号、一键发抖音（09 节）；②新增世界观与 IP 设计：宝箱叛乱、"打服不打死"、角色人设与赛季连载框架（06 节）。<br><strong>V1.4：</strong>目标用户正式锁定 20–45 岁，新增双人群画像与五条年龄适配原则（01 节末尾），赛季框架补"老物件叛乱"情怀弹药（06 节）。<br><strong>V2.0：</strong>①砍掉挂机——删除自动开箱与离线收益，全程主动操作、结算式上报不空跑服务器；②爽感工程——完美开箱、连击狂热、合体技、Juice 清单、单关节拍表（03 节）；③变现全面后置——正文只保留三个最强 IAA 点位，付费议题移出方案；④省份榜落地细则——双榜制、IP 归属、CDN 榜单、防刷（09 节）。<br><strong>V3.0：</strong>世界观改版为"末世收租"——核战焦土 + 好莱坞 B 级片风丧尸 + 包租婆金花婆婆；武器池统一为民俗驱邪法器（符咒/桃木剑/大蒜/神水/糯米/唢呐 + 近战平底锅）；宝箱怪重制为丧尸与藏尸物资箱；"打服"升级为"净化收租"，全程无血腥（06 节为主，全案联动更新）。注：敌人不采用任何真实国家/民族设定——版号、平台审核与出海的硬红线。<br><strong>V4.0：</strong>按数值策划标准方法论重做贪婪值——原 4 档数字从未做过期望值验证，实测发现"梭哈"是无脑最优解，机制形同虚设；现用期望值模型 + 凸性概率/凹性倍率曲线重新配平，让风险和收益真正挂钩，并补齐软保底、TTK 校验、经济产出消耗表、评级公式、设计伦理声明（03 / 07 节）。<br><strong>V4.1：</strong>全文档交叉校验，修复 10 处内部矛盾与遗漏——① EV 表补入软保底叠加后的真实期望值（此前两个机制分开验证，没算过叠加效果）；② 经济表补上此前遗漏的第三种货币"搜刮币"；③ 拆分"七日目标"为节奏预期而非解锁阀门，避免和"首次12分钟通关第一章"自相矛盾；④ BOSS 关追加 10 秒二阶段读秒环节、总时长从 75 秒延到 85 秒并同步节拍表，此前 TTK 目标值（一阶段12s+二阶段10s=22s）自己超出了"关底"20 秒的预算；⑤ 显式说明"贪婪路"与"贪婪值"两套独立机制的叠加效果；⑥ 统一"残页"用词，清掉两处改名前遗留的"碎片"；⑦ 修正"30 秒战斗循环"标题误导；⑧ 注明章节 5 与赛季 S4 同用"防空洞"是有意呼应；⑨ 删除经济表里从未定义过的"经验"资源；⑩ 重新校准"天选之子"称号门槛，抵消概率下调带来的稀有度贬值。<br><strong>V4.2：</strong>新增 11 节"性能、并发与内存工程原则"——客户端 Juice 特效的分级降级策略、对象池化与资源分包三条硬规则（含镇尸塔无尽模式若不做池化的量化内存风险测算）、服务端"非实时化优先"的并发设计原则（把省份榜已验证的做法推广到好友榜/镇尸塔周榜/每日突变关下发）、社交裂变引发的流量脉冲应对。</p>
+    </div>
+  </header>
+
+  <!-- ================= 01 调研 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>调研结论：原型爽在哪、死在哪</h2></div>
+    <p class="lede">参考原型（拿葱砸宝箱怪）代表了 2025–2026 抖音最典型的"魔性沙雕 + 数值成长"模板。它的成功要素和致命短板都非常清楚。</p>
+
+    <h3>它做对的三件事（必须保留）</h3>
+    <ul>
+      <li><strong>3 秒上手：</strong>数字顶在怪头上，打谁、能不能打得动，一眼看懂，零学习成本。</li>
+      <li><strong>数值即体验：</strong>伤害数字膨胀、"打我变强"门、×2 倍率——每一步都是可视化的爽感反馈。</li>
+      <li><strong>素材友好：</strong>游戏画面本身就是短视频素材，"数字变大"天然适配信息流投放与切片传播。</li>
+    </ul>
+
+    <h3>它的致命短板（我们的机会）</h3>
+    <div class="tablewrap"><table>
+      <tr><th>维度</th><th>参考原型</th><th>后果</th></tr>
+      <tr><td><strong>决策密度</strong></td><td>每分钟约 1 次（只有左右拖动）</td><td>第 2 天就腻，纯靠换皮续命</td></tr>
+      <tr><td><strong>构筑深度</strong></td><td>单武器线性升级</td><td>没有"这局跟上局不一样"的期待</td></tr>
+      <tr><td><strong>风险张力</strong></td><td>无——所有奖励白送</td><td>拿到宝贝没有情绪波动</td></tr>
+      <tr><td><strong>技巧空间</strong></td><td>几乎为零</td><td>高手和新手体验相同，无传播谈资</td></tr>
+    </table></div>
+
+    <p>而休闲赛道已被验证的解法就是<strong>轻量肉鸽化</strong>：《弓箭传说》《弹壳特攻队》用"三选一"把随机奖励变成机会成本决策，既保留爽感、又制造了"每局不同"的重开动力。行业拆解也一致指向：<em>把数值反馈切碎、提高决策频率，是这类游戏留存的关键</em>。</p>
+
+    <h3>评论区里的真话（V1.2 补充调研）<span class="tag">用户之声</span></h3>
+    <p>翻了同类头部产品的 TapTap 评价、知乎讨论、媒体与投诉报道后，玩家反馈高度集中在六件事上——四句骂声、两句上头：</p>
+    <div class="tablewrap"><table>
+      <tr><th>玩家声音</th><th>证据场景</th><th>给本案的启示</th></tr>
+      <tr><td>"广告比游戏还长，过一关弹一个"</td><td>国服《弓箭传说》被批广告激进；《咸鱼之王》广告"关不掉"遭集中投诉</td><td>玩家反的不是广告，是<strong>强制、无回报、误触</strong>——立"广告三原则"（见 08）</td></tr>
+      <tr><td>"素材里的玩法根本不存在"</td><td>小游戏虚假宣传是 315 投诉重灾区</td><td>本案传播点全部来自实机机制，把"素材=实机"做成承诺（见 09）</td></tr>
+      <tr><td>"不花钱/不看广告就卡死"</td><td>《寻道大千》自动挂机功能标价 198 元、卡关逼氪被点名；《咸鱼之王》6→30→80 元诱导梯度</td><td>白嫖必须永远有出路：回刷可破一切关 + 卡关<strong>明码标价</strong>"再升 2 级必过"（见 07）</td></tr>
+      <tr><td>"技能就那几个，三天就腻了"</td><td>《弓箭传说》技能组合有限、怪物同质化是差评主因；"只有战力没有策略"是弃坑头号理由</td><td>词条池按周上新 + 每只怪必须改变玩家行为（见 03 / 05）</td></tr>
+      <tr><td class="num" style="white-space:normal">"就差一点点就过了！再来一把"</td><td>《抓大鹅》靠"差一点就通关"的永动机心理 + 陡峭第二关反而成为传播梗</td><td>把 near-miss 做成机制：BOSS 残血读秒、失败显示"就差 0.3 秒"（见 04）</td></tr>
+      <tr><td>"45 个好友在玩，不服"</td><td>《抓大鹅》省份榜、好友链接互发成为年轻人问候方式</td><td>升级为完整社交攀比系统：榜单矩阵 / 挑战书 / 帮开一箱 / 战报卡（见 09）</td></tr>
+    </table></div>
+
+    <div class="callout">
+      <div class="cap">设计主张</div>
+      <p><strong>成长是主干，决策是加速器，爽感全给在线的人。</strong>跨关持续升级的数值主线原样保留（通关得资源 → 武器永久变强 → 推过昨天推不过的关），这是本品类用户的核心诉求，不动。在主干之上加一层<strong>轻重可选</strong>的局内决策（贪婪开箱）：轻玩家只面对一个决策——这箱开不开，照样一路爽推；愿意动脑的玩家用决策换成长加速，密度可达每分钟 6–8 次，并获得原型没有的情绪曲线：<strong>紧张 → 赌 → 狂喜 / 翻车</strong>。不做挂机、不做离线收益——摸鱼冲浪型产品，爽感必须发生在手上。</p>
+    </div>
+
+    <h3>目标用户定位：20–45 岁（V1.4 确定）<span class="tag">立项决策</span></h3>
+    <p>两个主力人群，恰好与"决策密度分层"一一对应——同一个游戏，两种玩法姿势：</p>
+    <div class="tablewrap"><table>
+      <tr><th>人群</th><th>场景与动机</th><th>对应设计抓手</th></tr>
+      <tr><td><strong>20–30 · 摸鱼冲浪族</strong><span class="sub">决策层的主人</span></td><td>通勤/工位碎片时间；要刺激、要谈资、要发出去有人接梗</td><td>贪婪开箱、岔路赌桌、败北读秒、战报卡互发、称号梗、一键发抖音</td></tr>
+      <tr><td><strong>30–45 · 稳健玩家</strong><span class="sub">确定感的主人</span></td><td>睡前/带娃间隙；要省心、要短局、要"每一把都有进账"</td><td>单局 60–90 秒随时收手、进度永远向前、卡关明码标价、大字大按钮、省份榜这类无需加好友的轻攀比、每日 15 分钟拿满日常</td></tr>
+    </table></div>
+    <p><strong>横切入口——女性玩家：</strong>抖音轻度盘女性占比高，本案的入口是"福寿里租客养成"线：被净化的丧尸一个个搬进楼里，图鉴=住户名册，美术往可爱走（吉祥物绿豆负责卖萌）。她们未必来赌箱，但会来当房东。</p>
+    <p><strong>五条年龄适配原则：</strong></p>
+    <ul>
+      <li><strong>国民梗优先：</strong>符咒、桃木剑、大蒜、糯米、唢呐、平底锅是全年龄国民符号（驱邪片六十年的群众基础），20 岁觉得搞怪、45 岁会心一笑——坚决不用圈层黑话和时效性网梗，IP 才活得过三年；</li>
+      <li><strong>大字大按钮：</strong>伤害数字、贪婪档位、按钮全部放大加对比，35+ 玩家单手盲操无压力；不做密集小字 UI；</li>
+      <li><strong>社交全可选：</strong>不发链接不加好友也是完整体验，省份榜给中年玩家留"不社交的攀比"；</li>
+      <li><strong>不肝承诺（替代挂机）：</strong>不做挂机、不做离线收益——爽感只属于在线时刻；对应的补偿是"轻"：每日 15 分钟拿满全部日常，错过不惩罚、进度永远向前；</li>
+      <li><strong>变现克制：</strong>先玩法后商业——上线期只做全自愿激励广告；任何付费设计一律后置到玩法数据验证之后，且红线预先立好：不做付费开箱（与"贪婪玩法"叠加会触碰赌博观感）。</li>
+    </ul>
+    <p>13–17 岁未成年不设为目标人群：防沉迷按平台标准接入，未成年模式下"梭哈"等赌类文案自动替换为中性表述。</p>
+  </section>
+
+  <!-- ================= 02 核心循环 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>核心循环</h2></div>
+
+    <h3>单次开箱循环（约 8–12 秒/次）<span class="tag">局内</span></h3>
+    <div class="loop">
+      <div class="step"><b>砸怪</b><span>拖动走位躲技能、贴弱点，连击条不落空攒狂热</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>掉箱</b><span>丧尸倒下必掉物资箱，留在原地 5 秒</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>抉择</b><span>开？不开？蓄力金区松手＝完美开箱；贪婪越高奖励越肥、藏尸箱越多</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>变强 / 翻车</b><span>开出宝贝换装武器，或炸出怪群边打边逃</span></div>
+      <div class="arr">↻</div>
+    </div>
+
+    <h3>单关循环（60–90 秒）<span class="tag">闯关</span></h3>
+    <div class="loop green">
+      <div class="step"><b>带队进关</b><span>背包里选 3 件武器上阵（默认延续上关）</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>推进砸怪</b><span>2–3 波小怪 + 开箱决策（可开自动）</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>岔路口</b><span>稳妥路 / 贪婪路（怪强 1.5 倍，宝翻倍）</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>关底大箱</b><span>精英/BOSS 守着的超大物资箱</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>结算入库</b><span>金币/残页/新法器全部永久保留，评 S/A/B/C</span></div>
+    </div>
+
+    <h3>长线循环：卡关闭环<span class="tag">数值主干</span></h3>
+    <div class="loop purple">
+      <div class="step"><b>推关变强</b><span>通关得金币/残页，武器永久升级、图鉴点亮</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>卡关</b><span>怪物血量曲线略陡于免费资源曲线，第 N 关推不动</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>三条出路</b><span>回刷旧关拿残页 / 走贪婪路搏翻倍 / 领每日传说箱</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>破关</b><span>"我变强了"的确认时刻，进新章解锁新怪新宝贝</span></div>
+      <div class="arr">↻</div>
+    </div>
+    <p style="margin-top:10px"><strong>注意闭环里的分工：</strong>卡关是数值成长类的灵魂时刻，三条出路里"回刷"喂确定感、"贪婪路"喂玩法、"每日箱"喂登录节奏——玩家无论选哪条，最终都回到"数字变大"这根主干上。</p>
+  </section>
+
+  <!-- ================= 03 三大机制 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>三大核心机制</h2></div>
+
+    <h3>机制 A · 贪婪开箱<span class="tag">可玩性引擎</span></h3>
+    <p>丧尸倒下掉落<strong>物资箱</strong>（空投箱、冰箱、汽车后备箱、自动售货机——废墟里一切能装东西的容器）。开箱本身就是手感：<strong>按住蓄力，指针在箱盖上摆动，金区松手＝完美开箱</strong>（奖励 +20%，且藏尸的第一口必定落空）；急性子快速点一下就是普通开箱；当然也可以走开不理。每连续开 1 箱，顶部<strong>贪婪值</strong> +1 档；每关中"不开箱走过去"或被藏尸咬到则回落。</p>
+    <div class="greedbar">
+      <div class="bar">
+        <div class="seg s1">安分 ×1</div>
+        <div class="seg s2">贪心 ×1.62</div>
+        <div class="seg s3">上头 ×1.97</div>
+        <div class="seg s4">梭哈 ×2.27 ⚠</div>
+      </div>
+      <div class="legend"><span>藏尸箱率 8%</span><span>12.5%</span><span>21.6%</span><span>34.1%</span></div>
+    </div>
+    <div class="callout">
+      <div class="cap">重新配平 · 为什么不是 ×1/1.5/2.5/4 配 10/20/32/45%</div>
+      <p>旧数字从没做过期望值验证：真实算下来 EV 随档位单调递增（90→120→170→220），<strong>梭哈严格碾压其他三档</strong>，"贪不贪"这个决策在数学上是假的。新方案让藏尸率按凸函数加速增长、奖励倍率按凹函数减速增长，再叠加软保底机制（下方第三条）算出实际 EV：81→125→<strong>127</strong>→112——<strong>上头是四档里期望值最高的甜蜜点</strong>，梭哈期望值明显更低，变成"为了刺激和称号才选"的真赌博，不再是理性玩家的必然选择。标准差随档位单调上升（65→100→139→174），"越贪越刺激"的体感被验证成立。完整推导（含名义值/实际值对比）见 07 节。</p>
+    </div>
+    <ul>
+      <li><strong>奖励与风险同涨：</strong>贪婪值越高，开出金币/高稀有法器的倍率越高，但"<strong>藏尸箱</strong>"（里面蹲着丧尸的箱子）概率同步上升——数值明牌写在箱子上方，赌不赌玩家自己选。</li>
+      <li><strong>藏尸后果有戏剧性：</strong>扑出来咬一口（掉血）／破箱涌出一小群丧尸（现场混战）／箱里飘出辐射诅咒（本关攻速 −20%，净化 10 只丧尸解除）。翻车≠死亡，而是"精彩的麻烦"。</li>
+      <li><strong>软保底（V4.0 新增，行业铁律）：</strong>同一贪婪档位内<strong>连续藏尸 2 次后，第 3 次必为真箱</strong>（触发后计数器清零，开到真箱也清零）。纯固定概率会让运气差的玩家连续脸黑好几次，这是抽卡类设计公认的对抗手段——原神等游戏的保底机制都是同一原理，我们此前完全没做。</li>
+      <li><strong>读箱技巧：</strong>藏尸箱有 0.5 秒的微小破绽（箱缝里的哈气、缝里露出的手指），老玩家能肉眼识破——给高手留技巧空间和炫耀素材。</li>
+      <li><strong>转运时刻：</strong>开出藏尸箱瞬间弹 2 秒选项"看广告转运"，把这次结果重摇一次。<em>广告不是打断，是玩法的一部分。</em></li>
+    </ul>
+
+    <h3>机制 B · 战利品即武器<span class="tag">构筑引擎</span></h3>
+    <p>没有独立的"装备系统"——<strong>开箱开出的驱邪法器就是武器，而且永久归你</strong>（入库、可升星，跨关持续成长）。远程 3 槽自动轮转 + 近战槽常驻<strong>传家平底锅</strong>（丧尸贴脸自动"哐"地拍飞）。武器设计原则：<strong>搞怪但合理</strong>——每一件都有民间驱邪传说背书，不是随机沙雕。关内开箱的掉落分三类：</p>
+    <ul>
+      <li><strong>新法器（永久）：</strong>当场弹出"试用替换"——本关立即上手，关后自动入库，喂长线收集；</li>
+      <li><strong>强化词条（本关有效）：</strong>攻速 +15%、弹射 +1 之类，通关即清空，是局内构筑的材料，也让"同一关每次打起来不一样"；</li>
+      <li><strong>金币 / 符箓残页（永久）：</strong>武器升级和升星的养成资源（残页来自失踪爷爷的手抄本《驱邪要术》），数值主干的口粮。</li>
+    </ul>
+    <div class="tablewrap"><table>
+      <tr><th>法器（示例）</th><th>弹道 / 手感</th><th>民俗依据</th><th>基础词条</th></tr>
+      <tr><td>📜 定身飞符</td><td>直线贯穿 2 体，贴脸命中额外定身 0.5 秒</td><td>符咒定身</td><td>对定身丧尸伤害 +30%</td></tr>
+      <tr><td>🗡️ 桃木剑气</td><td>挥出月牙剑气，中距离扇形</td><td>桃木克邪</td><td>对精英丧尸伤害 +30%</td></tr>
+      <tr><td>🧄 大蒜串</td><td>抛物线 AOE，落地留 3 秒蒜雾（减速+持续伤害）</td><td>蒜克邪祟</td><td>对减速目标伤害 +25%</td></tr>
+      <tr><td>🫗 神水瓶</td><td>投掷爆裂，水花在丧尸间弹射 3 次</td><td>符水净秽</td><td>每次弹射伤害 +15%</td></tr>
+      <tr><td>🍚 糯米散弹</td><td>扇形多段散射，近距离拉满</td><td>糯米克尸（僵尸片正统）</td><td>命中 3 段以上必暴击</td></tr>
+      <tr><td>🎺 超度唢呐</td><td>扇形音波，短射程高频</td><td>奏乐超度</td><td>使丧尸眩晕 0.5 秒</td></tr>
+      <tr><td>🍳 传家平底锅</td><td>近战槽常驻：贴身自动横扫拍飞</td><td>婆婆炒了六十年菜</td><td>击退撞墙追加一次伤害</td></tr>
+    </table></div>
+    <p><strong>协同示例</strong>（词条跨法器生效，构筑感来自组合）：</p>
+    <ul>
+      <li><strong>法事流：</strong>唢呐眩晕 + 飞符定身 + "对失控丧尸伤害 ×2" → 全场定住慢慢超度，控场天花板。</li>
+      <li><strong>熏人流：</strong>大蒜雾 + 神水弹射 + "减速目标伤害 +50%" → 毒雾海淹楼道，清群天花板。</li>
+      <li><strong>收租流：</strong>平底锅击退 + "撞墙伤害 ×2" + "近战击杀金币 +30%" → 贴脸物理收租，为贪婪路而生。</li>
+    </ul>
+
+    <h3>机制 C · 走位与弱点<span class="tag">技巧引擎</span></h3>
+    <ul>
+      <li><strong>怪会打人：</strong>丧尸不是靶子——抬手横抓（横线预警）、饿虎扑食（冲刺）、扔杂物弹幕（能被打掉变成金币）。单指拖动躲避，操作有意义。</li>
+      <li><strong>弱点处决：</strong>精英丧尸有发光弱点（后脑勺的锅盖、松动的假牙），命中 3 次触发"<strong>盖棺定论</strong>"处决：即刻净化 + 双倍掉落 + 全屏金币雨。瞄不瞄弱点，是走位的核心取舍。</li>
+      <li><strong>无伤奖励：</strong>本关无伤通关，关底大箱必出高一档稀有度——把"躲得好"折算成"拿得多"。</li>
+    </ul>
+
+    <h3>爽感工程：把"爽"做成可操作的节拍<span class="tag">V2.0 新增</span></h3>
+    <ul>
+      <li><strong>连击狂热：</strong>连续命中不落空积攒连击条，满 30 连进入<em>狂热 5 秒</em>——攻速翻倍、金币雨、屏幕描边燃烧；落空清零。爽不是随机掉的，是自己打出来的节拍。</li>
+      <li><strong>合体技：</strong>特定两件法器同阵触发合体大招，玩家手动引爆、每关一次——唢呐 × 飞符＝<em>大型法事</em>（全屏金光，普通丧尸集体净化鞠躬），大蒜 × 神水＝<em>蒜香圣水雾</em>（半屏毒雾海），平底锅 × 糯米＝<em>爆炒糯米锅巴</em>（全屏散射必暴击）。给玩家一个<em>确定性的爽按钮</em>，也是法器收集的第二动力。</li>
+      <li><strong>Juice 清单（P0 就要有，数值爽感的一半在表现层）：</strong>金币吸附着弧线飞向角色、打击顿帧 2 帧、处决 0.3 秒慢镜、震屏三档分级、伤害数字堆叠爆字、贪婪值满档时全屏金光呼吸。</li>
+      <li><strong>单关节拍表：</strong>15 秒热身小怪 → 25 秒箱区决策 → 15 秒岔路 → 20 秒关底高潮（精英关 / BOSS 一阶段 + 大箱）——<em>每 20 秒必有一个爽点或决策点，全程无平峰段</em>。这就是"摸鱼冲浪"的节奏承诺。<strong>BOSS 关额外追加</strong> 04 节"败北读秒"定义的 10 秒二阶段暴走窗口，总时长 75→85 秒，仍落在 60–90 秒区间内（详见 07 节 TTK 校验）。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 04 关卡 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>关卡与章节结构</h2></div>
+    <p>章节制闯关：每章 <strong>10 关 = 8 普通 + 1 精英 + 1 BOSS</strong>，关卡内镜头缓慢前推。五个章节各绑定一个新机制，保证"每章有新东西"：</p>
+    <div class="tablewrap"><table>
+      <tr><th>章节</th><th>场景</th><th>新增机制</th><th>新怪</th></tr>
+      <tr><td class="num">第 1 章</td><td>福寿里公寓</td><td>教学：翻箱 / 贪婪值 / 词条</td><td>西装上班尸、藏尸箱</td></tr>
+      <tr><td class="num">第 2 章</td><td>街角便利店</td><td>连锁货架（推倒 1 排联动砸 3 排）、岔路口登场</td><td>购物车尸（推车冲撞）</td></tr>
+      <tr><td class="num">第 3 章</td><td>地下停车场</td><td>汽车警报：碰到亮灯的车，引来 10 秒尸潮</td><td>健身尸（高速冲刺）</td></tr>
+      <tr><td class="num">第 4 章</td><td>天台晾衣场</td><td>末世大风：走位持续受横向风力</td><td>摇滚尸（音波弹幕）</td></tr>
+      <tr><td class="num">第 5 章</td><td>防空洞</td><td>全图皆箱：任何杂物堆都可能藏尸</td><td>尸王 Tony 二阶段</td></tr>
+    </table></div>
+
+    <h3>岔路口：把"难度选择"变成赌桌</h3>
+    <p>每关中段道路分叉，招牌明码标价——<strong>稳妥路</strong>（正常怪、正常箱）vs <strong>贪婪路</strong>（怪血量 ×1.5、箱子数量与稀有度翻倍、必出 1 个藏尸箱）。走贪婪路是玩家自己选的，翻车也心服口服；连续走贪婪路通关累计"赌徒连胜"，图鉴给称号。</p>
+    <p><strong>和贪婪值的叠加关系（V4.1 补充）：</strong>贪婪路（路线选择）与贪婪值（03 节的开箱 4 档）是两套独立机制，同名不同层，可以同时叠加——贪婪路上把每个箱子都推到梭哈档，是留给核心玩家的隐藏最高难度。这种叠加会让怪物血量（×1.5）进一步拉长战斗时间，07 节的 TTK 模型没有为此单独建模，实际关卡时长会逼近甚至超出 90 秒区间上限，属于有意为之的"硬核加时赛"，不是节奏失控——但落地时需要单独测一版贪婪路满贪婪值的实际用时，确认没有超出玩家耐心阈值。</p>
+
+    <h3>败北读秒：把"就差一点"做成机制<span class="tag">V1.2 新增</span></h3>
+    <p>参考《抓大鹅》验证的 near-miss 永动机心理：BOSS 血量降到 5% 时进入<strong>暴走读秒</strong>（狂化 10 秒，打完即胜）；若玩家倒在这一段，结算页大字显示 <em>"就差 0.3 秒！"</em> + 一键原地重开（零成本、免加载）。失败必须失败得"可惜"，而不是失败得"绝望"——这是重开率的发动机，也是天然的短视频素材。</p>
+
+    <h3>第 1 章节奏表（首次体验 12 分钟）</h3>
+    <div class="tablewrap"><table>
+      <tr><th>关</th><th>节奏目标</th><th>投放内容</th></tr>
+      <tr><td class="num">1-1</td><td>30 秒爽一次</td><td>只教"砸怪→开箱→变强"，全真箱</td></tr>
+      <tr><td class="num">1-2</td><td>第一次翻车</td><td>脚本化藏尸箱扑人（掉 1 血不致死），弹"转运"教学</td></tr>
+      <tr><td class="num">1-3</td><td>第一次构筑</td><td>首个"强化词条"掉落，武器槽扩到 2</td></tr>
+      <tr><td class="num">1-4 ~ 1-6</td><td>自由发挥</td><td>贪婪值系统全开，武器槽扩到 3</td></tr>
+      <tr><td class="num">1-7</td><td>第一次抉择</td><td>岔路口预演（本章限定，第 2 章常驻）</td></tr>
+      <tr><td class="num">1-8</td><td>压力测试</td><td>怪群混战关，验证玩家武器成型度</td></tr>
+      <tr><td class="num">1-9</td><td>精英战</td><td>胖厨尸：教"盖棺定论"弱点处决</td></tr>
+      <tr><td class="num">1-10</td><td>BOSS + 高潮</td><td>工头尸（尸王 Tony 的包工头小弟）：吞物资箱变大，净化后爆全关物资，S 评级演出</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ================= 05 怪物 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>怪物设计（第 1 章样例）</h2></div>
+    <div class="tablewrap"><table>
+      <tr><th>怪物</th><th>行为</th><th>应对技巧</th><th>掉落</th></tr>
+      <tr><td><strong>西装上班尸</strong> <span class="pill green">基础</span></td><td>拖着公文包晃悠，抬手横抓（0.8 秒预警线）</td><td>横向走位躲抓</td><td>铜级物资箱</td></tr>
+      <tr><td><strong>藏尸箱</strong> <span class="pill red">陷阱</span></td><td>伪装成掉落的物资箱，靠近时丧尸暴起</td><td>读破绽（箱缝哈气、露出的手指），或远程戳一下试探</td><td>识破后掉双倍金币</td></tr>
+      <tr><td><strong>快递尸</strong> <span class="pill gold">奖励</span></td><td>死抱包裹横穿屏幕逃跑，10 秒消失</td><td>限时集火，考验法器弹道选择</td><td>纯金币雨 + 随机词条</td></tr>
+      <tr><td><strong>撬箱鼠</strong> <span class="pill purple">干扰</span></td><td>变异老鼠冲进场，叼走一个未翻的物资箱就跑</td><td>要么提前翻箱、要么优先击杀——逼玩家改变开箱节奏</td><td>抢回被偷箱 + 补偿</td></tr>
+      <tr><td><strong>胖厨尸</strong> <span class="pill red">精英</span></td><td>戴厨师帽的大块头，三连扑 + 召唤 2 个藏尸箱</td><td>命中后脑勺的锅盖 ×3 触发"盖棺定论"</td><td>金级物资箱必出，处决则双倍</td></tr>
+      <tr><td><strong>工头尸</strong> <span class="pill red">BOSS</span></td><td>一阶段扔扳手弹幕；二阶段吞箱变大、砸地震屏</td><td>打掉弹幕变金币；砸地前 1 秒离开红圈</td><td>稀有法器保底</td></tr>
+    </table></div>
+    <p>设计原则：<strong>每只怪都必须改变玩家的某个行为</strong>（走位、开箱时机、集火目标），不存在纯血袋。角色化人设见下一节——每只怪不只是机制，也是 IP 的一员。</p>
+  </section>
+
+  <!-- ================= 06 世界观与 IP ================= -->
+  <section>
+    <div class="sec-head"><span class="no">06</span><h2>世界观与 IP：末世收租，驱邪安家</h2></div>
+    <p class="lede">末世的狠、民俗驱邪的灵、包租婆的横——三个国民级母题拧成一股。世界观升级后，武器、怪物、收集系统的主题统一度全面提高：搞怪，但每一件都有民间传说背书。基调是<strong>废土喜剧</strong>：焦土是背景，笑料是前景，全程无血腥。</p>
+
+    <h3>一句话世界观</h3>
+    <p>核弹危机爆发，世界沦为焦土，好莱坞 B 级片风的丧尸（西装革履、金色卷发、牛仔裤——对西式丧尸大片的戏仿）挤满街头。唯独华人街的<strong>福寿里公寓</strong>安然无恙——八旬房东<strong>金花婆婆</strong>当年装修时，把老伴留下的符纸当墙纸贴了个遍。如今丧尸占了她的楼——<em>不交租，还啃家具</em>。婆婆卷发筒一戴、毛巾往肩上一搭，一手传家平底锅一手桃木剑，踹开一楼大门："<strong>欠租的，站住！</strong>"</p>
+
+    <div class="callout">
+      <div class="cap">关键叙事立场：净化，不杀生</div>
+      <p>丧尸被法器净化后"噗"地一道金光变回大活人，鞠躬道谢、签下租约、搬进福寿里——<strong>图鉴 = 住户名册</strong>，升星 = 租客交租的积极性，套装被动 = 同层租客的邻里默契。玩家打了一路丧尸，最后拥有的是一栋越来越热闹的公寓楼。全程金光净化、无血腥恐怖元素：过审、全年龄观感、IP 衍生三重安全。</p>
+    </div>
+
+    <h3>核心角色人设</h3>
+    <div class="tablewrap"><table>
+      <tr><th>角色</th><th>人设与口头禅</th><th>挂载的游戏功能</th></tr>
+      <tr><td><strong>金花婆婆</strong> <span class="pill gold">主角</span></td><td>八旬房东，包租婆气场：卷发筒、碎花袄、肩搭毛巾，战斗中嚼着薄荷糖。"在我楼里搞事？"</td><td>玩家化身</td></tr>
+      <tr><td><strong>传家平底锅</strong> <span class="pill gold">圣物</span></td><td>炒了六十年菜，敲了一个末世。剑刃会断，锅底无敌</td><td>常驻近战武器 · 海报 C 位视觉符号</td></tr>
+      <tr><td><strong>《驱邪要术》</strong> <span class="pill gold">圣典</span></td><td>老伴"老金头"失踪前留下的手抄本，缺页严重、字迹潦草</td><td>图鉴载体：法器图纸 = 散落各章的残页</td></tr>
+      <tr><td><strong>绿豆</strong> <span class="pill green">吉祥物</span></td><td>第一个被净化的小丧尸，卡在半人半尸（绿皮但讲礼貌），"我咬你哦！（假牙）"</td><td>新手引导 NPC · 局内吐槽解说（翻车时补刀一句）· 表情包主力</td></tr>
+      <tr><td><strong>拐爷</strong> <span class="pill purple">奸商</span></td><td>蹬改装三轮车的末世倒爷，收破烂、卖神水。"亏本卖你，真的（假的）"</td><td>每日神秘商店</td></tr>
+      <tr><td><strong>尸王 Tony</strong> <span class="pill red">章节反派</span></td><td>401 室欠租三年的租霸，核爆当晚全楼唯一没贴符的房间（符被婆婆撕去抵租），变异成王、煽动丧尸占楼</td><td>第五章 BOSS · 净化后乖乖补租，并揭示老金头下落（续章钩子）</td></tr>
+      <tr><td><strong>辐蘑菇</strong> <span class="pill red">幕后</span></td><td>盘踞城市上空的巨型辐射蘑菇云，每打一个喷嚏，辐射尘就飘到一个新街区</td><td>赛季叙事框架 · 终极长线反派</td></tr>
+    </table></div>
+
+    <h3>叙事如何驱动系统（世界观不是贴纸，是粘合剂）</h3>
+    <ul>
+      <li><strong>法器 = 民俗背书：</strong>符定身、桃木克邪、蒜与糯米克尸、神水净秽、唢呐超度——每件武器"搞怪但合理"，因为民间传说早替我们写好了说明书；驱邪片六十年的群众基础，就是现成的世界观说明书。</li>
+      <li><strong>章节 = 收楼路线：</strong>福寿里→便利店→地库→天台→防空洞，是婆婆一层层收回自家产业的路线图；每章封面用一格漫画交代"这里的丧尸从哪来"。</li>
+      <li><strong>赛季 = 连载：</strong>S1 丧尸占楼 → S2 家电成精（微波炉怪、吸尘器狗）→ S3 变异宠物街 → S4 防空洞老物件（BP 机、大哥大、搪瓷缸、磁带随身听——30–45 岁的情怀杀，20–30 岁的复古梗）——辐蘑菇每季打一个喷嚏，新怪池与新法器池同时由剧情解释，"换皮更新"变成"下一话"。<em>（S4 与第 5 章同用"防空洞"是有意呼应，不是撞名：第 5 章是婆婆首次打下这块地盘，S4 是同一空间后续翻出的"老物件"支线内容，不是重复关卡。）</em></li>
+      <li><strong>零打断承载：</strong>绝不做过场动画。剧情全部装进载入页一句话、住户名册小传、章节封面漫画一格、丧尸被净化时的道谢台词（"谢谢婆婆！我这就补租！"）——碎片化叙事，零成本、零打断。</li>
+    </ul>
+
+    <h3>IP 触点路线（低成本起步）</h3>
+    <ul>
+      <li><strong>上线即发 16 枚表情包</strong>（绿豆"假牙嘴硬"系列 + 金花婆婆"欠租的站住"系列）——小游戏最便宜的破圈动作，抖音/微信双端投放。</li>
+      <li><strong>战报卡用角色口吻发言：</strong>"绿豆觉得你今天非常非酋"——每张分享图都是一次 IP 露出（与 09 节社交系统联动）。</li>
+      <li><strong>盲盒预留：</strong>"福寿里租客"系列盲盒——每只一盒双形态（净化前丧尸态 / 净化后租客态），和游戏开箱玩法<em>天然同构</em>；P2 后按数据评估。</li>
+      <li><strong>15 秒短剧切片：</strong>婆婆收租名场面天然是竖屏短剧脚本（踹门、拍锅、丧尸鞠躬交租），抖音内容场直接消化，为内容场景 140% 的增速供弹药。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 07 数值框架 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">07</span><h2>双层数值架构：成长是主干，决策是加速器</h2></div>
+    <p class="lede">回应评审的核心问题：局内决策不是数值成长的替代品，而是架在成长主线上的可选加速器。两层的分工必须泾渭分明：</p>
+    <div class="tablewrap"><table>
+      <tr><th>层</th><th>包含内容</th><th>是否重置</th><th>服务对象</th></tr>
+      <tr><td><strong>长线成长层</strong><span class="sub">主干，等同原型的"通关升级"</span></td><td>武器等级（金币升）、升星（残页合）、图鉴套装被动、角色被动、章节进度</td><td class="num">永不重置</td><td>全体玩家——"今天比昨天强"的确定感</td></tr>
+      <tr><td><strong>局内决策层</strong><span class="sub">加速器，全部可跳过</span></td><td>贪婪值、强化词条、岔路选择、弱点处决、无伤奖励</td><td class="num">每关清空</td><td>愿意动脑的玩家——用风险换资源获取速度</td></tr>
+    </table></div>
+    <p><strong>两层的衔接点：</strong>局内决策的产出全部落回长线资源（贪婪倍率放大的是金币和残页、处决翻倍的是掉落）；反过来，长线图鉴每点亮一套，局内可刷出的词条池就更骚——成长不只让数字变大，还让每一局的可能性变多。这套结构就是《弓箭传说》验证过的"装备天赋永久成长 + 局内技能三选一"，只是我们把"三选一弹窗"换成了更有戏的"开箱"。</p>
+    <h3>决策密度分层（修正 V1.0 的表述）</h3>
+    <div class="tablewrap"><table>
+      <tr><th>玩家类型</th><th>玩法形态</th><th>有效决策密度</th><th>体验</th></tr>
+      <tr><td>轻玩家</td><td>只做一个决策：这个箱，开不开（快速点开即可，不蓄力）</td><td class="num">3–4 次/分钟</td><td>有心跳，无负担——数字照样变大</td></tr>
+      <tr><td>上头玩家</td><td>完美开箱蓄力 + 贪婪值管理 + 岔路 + 词条构筑 + 弱点走位</td><td class="num">6–8 次/分钟</td><td>成长速度约为轻玩家 1.3–1.5 倍，封顶</td></tr>
+    </table></div>
+    <p>加速上限锁死在 1.5 倍以内——保证会玩的人快一些、但轻玩家<strong>永远推得动</strong>，不破坏基本盘。注意：轻玩家 ≠ 挂机——本作没有任何自动模式，最轻的玩法也是手在屏幕上的。</p>
+
+    <h3>贪婪值期望值模型（V4.1 补入软保底叠加效果）<span class="tag">核心验证</span></h3>
+    <p>数值策划最基础的工具是期望值（EV）——任何带随机结果的数值都必须先过这一关，"感觉上有梯度"不算数。设真箱基础价值 V=100（相对单位），旧方案完全没验证过：</p>
+    <div class="tablewrap"><table>
+      <tr><th>档位</th><th>旧藏尸率</th><th>旧倍率</th><th>旧 EV</th><th>新藏尸率<span class="sub">（名义值）</span></th><th>新倍率</th><th>名义 EV<span class="sub">（不含软保底）</span></th><th>实际 EV<span class="sub">（叠加软保底后）</span></th></tr>
+      <tr><td>安分</td><td class="num">10%</td><td class="num">×1</td><td class="num">90</td><td class="num">8%</td><td class="num">×1</td><td class="num">81</td><td class="num">81</td></tr>
+      <tr><td>贪心</td><td class="num">20%</td><td class="num">×1.5</td><td class="num">120</td><td class="num">12.5%</td><td class="num">×1.62</td><td class="num">124</td><td class="num">125</td></tr>
+      <tr><td>上头</td><td class="num">32%</td><td class="num">×2.5</td><td class="num">170</td><td class="num">21.6%</td><td class="num">×1.97</td><td class="num">124</td><td class="num"><strong>127</strong></td></tr>
+      <tr><td>梭哈</td><td class="num">45%</td><td class="num">×4</td><td class="num">220</td><td class="num">34.1%</td><td class="num">×2.27</td><td class="num">102</td><td class="num">112</td></tr>
+    </table></div>
+    <p><strong>旧方案的漏洞：</strong>藏尸率和倍率都线性排布，EV 从 90 一路涨到 220，单调递增，<strong>梭哈严格碾压其他三档</strong>——任何理性玩家都该一直梭哈，"要不要贪"这个决策在数学上不存在，机制看着有梯度、算下来是假的。</p>
+    <p><strong>新方案的做法：</strong>让藏尸率按<em>凸函数</em>加速增长（越往后涨得越快）、奖励倍率按<em>凹函数</em>减速增长（越往后涨得越慢）。</p>
+    <div class="callout">
+      <div class="cap">V4.1 修正：名义 EV 和实际 EV 不是一回事</div>
+      <p>V4.0 只验证了"名义 EV"（假设每次开箱概率独立），但 03 节的软保底机制（同档位连续藏尸 2 次，第 3 次强制真箱）会系统性拉高高藏尸率档位的实际命中率——用马尔可夫链重算后，梭哈档的实际藏尸率从名义 34.1% 降到约 31.4%。两个机制叠加从没被一起验证过，是本文档自己漏掉的一环。<strong>好消息是核心结论没被推翻</strong>：梭哈的实际 EV（112）仍明显低于上头（127），依然不是理性最优解；<strong>但"贪心到上头几乎同一期望值、纯选波动率"这个说法不准确了</strong>——叠加软保底后，上头的实际 EV 比贪心高出约 2%，是四档里期望值最高的"甜蜜点"，贪心更像是"上头的低配保守版"而非同一水平的平行选项。后续数值调参、素材文案（包括称号门槛，见 09 节）都应以"实际 EV"这一列为准，不要再引用名义值。</p>
+    </div>
+    <p>标准差随档位单调上升（65→100→139→174，软保底对波动性的影响很小，可忽略），"越贪越刺激"的体感依然成立。</p>
+    <div class="callout">
+      <div class="cap">待校准项</div>
+      <p>上表的 V=100、翻车代价折算为 C=140（约 1.4 倍真箱价值，覆盖掉血/额外战斗时间/翻车连带风险）目前是<strong>建模假设</strong>，用于验证曲线形状是否正确（先增后平/后降），实际投放数值需要用真实关卡产出速率与内测数据校准——这是数值策划的常规流程，不是本文档能一次性定死的，前端呈现的具体百分比/倍率以此表比例关系为准，最终数字待 P0 阶段实测调整。</p>
+    </div>
+
+    <h3>TTK 校验：血量曲线是否撑得住节拍表<span class="tag">V4.1 修正</span></h3>
+    <p>此前"怪物血量每关 ×1.16~1.20"是独立设定的一条曲线，从未和玩家 DPS 成长曲线交叉验证过是否匹配 03 节的节拍表（15s 热身/25s 箱区/15s 岔路/20s 关底）。数值策划的标准做法是反过来：<strong>先定目标击杀时长（TTK），再用 TTK×DPS 反推血量</strong>，而不是两条曲线各拍各的。</p>
+    <div class="tablewrap"><table>
+      <tr><th>敌人类型</th><th>目标 TTK</th><th>1-1 血量<span class="sub">（TTK×DPS，DPS基线=30）</span></th><th>1-10 血量<span class="sub">（×1.18/关，累计×4.44）</span></th></tr>
+      <tr><td>基础丧尸（热身/箱区）</td><td class="num">3.5 秒</td><td class="num">105</td><td class="num">466</td></tr>
+      <tr><td>精英丧尸（关底，精英关专属）</td><td class="num">8 秒</td><td class="num">240</td><td class="num">1065</td></tr>
+      <tr><td>BOSS 一阶段（关底，BOSS 关专属）</td><td class="num">12 秒</td><td class="num">360</td><td class="num">1597</td></tr>
+      <tr><td>BOSS 二阶段+读秒窗口（追加环节）</td><td class="num">10 秒</td><td class="num">300</td><td class="num">1331</td></tr>
+    </table></div>
+    <div class="callout">
+      <div class="cap">V4.1 修正：BOSS 的两阶段目标时长曾经超出自己的时间预算</div>
+      <p>此前版本里 BOSS 一阶段（12s）+ 二阶段（10s）＝22 秒，比 03 节"关底"给的 20 秒预算还长——同一份文档的两块内容没对齐。现已按"BOSS 一阶段沿用精英关同款 20 秒关底预算（12 秒战斗+8 秒走位/演出余量，和精英战 8 秒 TTK 塞进 20 秒的松紧度一致），二阶段暴走读秒作为独立追加环节”重新拆分（对应 03 节节拍表的修正）：普通/精英关总时长仍为 75 秒，BOSS 关因为多出 10 秒读秒窗口，总时长约 85 秒——两者都落在 60–90 秒的既定区间内，不需要改动这个区间本身。</p>
+    </div>
+    <p>若允许 1-10 的 TTK 比 1-1 自然拉长 12%（难度感上升但不崩），反推玩家 1-10 时 DPS 需达到 1-1 的 <strong>3.96 倍</strong>，折合每关被动 DPS 需增长约 <strong>16.5%</strong>。而多数 F2P 手游的"纯被动升级"（不做任何额外操作，只靠通关奖励）增长率惯例在 3~4%/关——两者之间约 <strong>12~13%/关</strong>的差值，才是真正需要靠"完美开箱、贪婪路、词条协同、回刷"这些可选系统去填的缺口，<em>这就是"资源缺口"这个提法第一次有模型支撑，而不是拍脑袋的数字</em>。头顶数字保留原型的直白表达（50 → 3000 → 1.2 万 → 8 亿…后期用单位压缩）。</p>
+
+    <h3>经济产出消耗表<span class="tag">V4.1 补全第三种货币</span></h3>
+    <p>此前金币/残页只说是"数值主干口粮"，没有列产出消耗渠道，也没有防通胀/防饥荒的调控点——这是数值策划的基本交付物，补齐。<strong>V4.1 修正：</strong>此前这张表漏掉了一种早就在别处提到的货币——搜刮币，现在补上完整的三栏：</p>
+    <div class="tablewrap"><table>
+      <tr><th></th><th>金币</th><th>符箓残页</th><th>搜刮币<span class="sub">（V4.1 补入）</span></th></tr>
+      <tr><td><strong>产出（注水）</strong></td><td>关卡真箱掉落（主）、每日突变关、镇尸塔爬塔、宿敌省对决红包箱、广告开大箱×2（可选加速）</td><td>关卡真箱掉落（较金币稀有）、精英/BOSS 必出</td><td>仅贪婪路掉落：每次走贪婪路通关，按当局最高贪婪档位给 1–4 枚（安分不算数，梭哈档给 4 枚），刻意稀缺</td></tr>
+      <tr><td><strong>消耗（放水）</strong></td><td>杂物间法器升级（小额高频，边际成本递增）、拐爷商店兑换</td><td>杂物间法器升星（大额低频）</td><td>拐爷商店限定法器兑换（单件约 8–15 枚，待测）</td></tr>
+      <tr><td><strong>警戒线</strong></td><td>低水位：连续 2 关金币不够下一次升级时，卡关提示自动标注"还差 X 金币"（对应 07 节卡关明码标价）；高水位：超过当前章节合理上限后，真箱掉落金币部分自动打七折发放，不额外转化成别的资源，避免数字无限堆积失去意义</td><td>残页产出天然稀缺（无需额外限制），只需保证精英/BOSS 必出以托底最低获取速度</td><td>无需防通胀（产出本就稀缺）；需要监控的是下限——若稳健玩家（很少走贪婪路）长期兑换不起任何一件拐爷限定品，说明产出太紧，需调高单次给量而非降低门槛（保持"想要就得贪"的驱动不变）</td></tr>
+    </table></div>
+    <p>残页和搜刮币都"想要就得走贪婪路"（残页兑换要用搜刮币，搜刮币只有贪婪路掉）是有意设计的驱动：把长线养成的一部分资源缺口，导向局内的风险决策，让"贪不贪"这个选择真正影响长期强度，而不只是局内的一次性刺激。</p>
+
+    <h3>评级公式<span class="tag">V4.0 新增</span></h3>
+    <p>此前"S/A/B/C 基于时间+无伤+贪婪峰值"只有文字描述，没有可执行的公式，现在补上加权模型：</p>
+    <div class="callout">
+      <div class="cap">评分公式</div>
+      <p><code>Score = 0.4 × 时间分 + 0.35 × 无伤分 + 0.25 × 贪婪分</code></p>
+      <p>时间分 = clamp(1 − (实际用时/目标用时 − 1), 0, 1)　｜　无伤分 = 无伤 1.0 / 受伤 0.4　｜　贪婪分 = 本关最高贪婪档位 ÷ 3（安分=0，梭哈=1）</p>
+      <p>阈值：S ≥ 0.85　｜　A ≥ 0.65　｜　B ≥ 0.40　｜　C &lt; 0.40</p>
+    </div>
+    <div class="tablewrap"><table>
+      <tr><th>示例打法</th><th>Score</th><th>评级</th></tr>
+      <tr><td>达标用时 + 无伤 + 梭哈</td><td class="num">1.00</td><td>S</td></tr>
+      <tr><td>达标用时 + 无伤 + 全程安分（技巧型但不冒险）</td><td class="num">0.75</td><td>A</td></tr>
+      <tr><td>超时 50% + 受伤 + 贪心</td><td class="num">0.42</td><td>B</td></tr>
+      <tr><td>超时 100% + 受伤 + 安分</td><td class="num">0.14</td><td>C</td></tr>
+    </table></div>
+    <p>验证结论：公式同时承认"技巧流"（快、无伤，哪怕不贪）和"赌狗流"（梭哈刺激）两条路都能拿高分，不逼玩家为了评级必须冒险——评级差异主要来自时间和生存，贪婪只是加分项，符合 01 节"不逼所有人玩同一种打法"的定位。</p>
+
+    <h3>设计伦理声明<span class="tag">V4.0 新增</span></h3>
+    <div class="callout">
+      <div class="cap">为什么要专门写这一条</div>
+      <p>调研发现："贪婪开箱"和"败北读秒·就差 0.3 秒"这两个机制，底层原理是心理学里的<strong>可变比率强化</strong>（不可预测的奖励是最强、最持久的行为驱动）和 <strong>near-miss 效应</strong>（"差一点中"会激活和"真的中了"一样的脑区）——这正是老虎机和抽卡游戏让人上头的核心机制，也是问题赌博研究长期关注的对象。我们的机制不涉及任何真实付费（08 节红线：不做付费开箱），但机制本身"让人上头"的能力是真实的，需要主动划边界，而不是闷头用到底：</p>
+      <p>① 贪婪值/藏尸率/软保底等参数变化<strong>永远不与任何付费点绑定</strong>——这是已有红线，这里再次显式重申；② 后续若数据显示单局梭哈连续触发次数异常偏高（提示玩家陷入"追损"心态），P2 阶段考虑加一条节奏阀门，比如连续 N 次选择贪婪路后，下一次岔路口只出稳妥路选项，强制降温；③ 未成年模式下（07 节年龄适配）"梭哈/赌"类文案统一替换为中性表述，概率与倍率数值不变但弱化博彩观感的包装。</p>
+    </div>
+  </section>
+
+  <!-- ================= 08 留存设计 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">08</span><h2>留存设计（变现后置）</h2></div>
+
+    <h3>留存钩子</h3>
+    <ul>
+      <li><strong>双图鉴：</strong>法器按"符箓 / 食材 / 法事"成套收集，集齐给全局被动（法事套：处决时全屏奏乐 + 金币 +20%）；被净化的丧尸搬进福寿里成为租客，<strong>住户名册</strong>是第二本图鉴——集齐一层楼的住户，解锁楼层被动。</li>
+      <li><strong>每日倒爷"拐爷"：</strong>用"搜刮币"（只有走贪婪路才掉）兑换限定法器——把日活和核心机制绑在一起。</li>
+      <li><strong>镇尸塔（无尽）：</strong>每周重置的爬塔 + 好友榜/区榜，构筑玩家的终局去处。</li>
+      <li><strong>七日目标（V4.1 重新定位）：</strong>D1 强化词条 → D2 图鉴 → D3 岔路 → D4 杂物间 → D5 第二章 → D7 镇尸塔——这是<strong>典型自然节奏的预期画像</strong>（大多数玩家分多次、每次几分钟游玩，不会一口气打穿），<strong>不是机制性的解锁阀门</strong>：本作不做体力值/每日关卡数限制（04 节已明确"首次体验12分钟"能一口气打完整个第一章，含岔路口），刻意投入的玩家完全可以第一天就摸到 D7 的镇尸塔。这不是 bug，是内容供给必须追得上最快玩家的消耗速度——七日目标只用来指导运营侧的日常推送/提醒节奏，不作为内容锁死的依据；后续章节与镇尸塔爬层的供给速度需要按"重度玩家单日可清空第一章"这个基准来储备，而不是按七日目标的节奏来产出。</li>
+      <li><strong>每日突变关（V2.0，替代离线收益的日常钩子）：</strong>每天一条全服统一的整活规则——全楼藏尸日、双倍搜刮日、金币雨日、"丧尸排队做操"日……单独一关、15 分钟内连日常一起拿满。它给的不是"睡觉也在涨"的收益，而是<em>"今天是什么怪规则？"的好奇心</em>——用主动的新鲜感做日活，而不是用离线数字做日活；顺带每天量产一批"今日规则名场面"短视频素材。</li>
+    </ul>
+
+    <h3>广告三原则（V1.2 新增，口碑红线）</h3>
+    <p>评论区调研的最大结论：同类产品差评的第一来源不是玩法而是广告。玩家并不反感广告——"看个广告就能复活不用花钱"甚至是好评——他们反感的是强制、无回报、被骗点。因此立三条铁律：</p>
+    <ul>
+      <li><strong>全部自愿：</strong>只做激励式广告，零强制插屏，尤其绝不在通关瞬间弹广告（被骂最狠的场景）；</li>
+      <li><strong>明码标价：</strong>每个广告位先写清奖励再让玩家选，无"看完才知道给什么"；</li>
+      <li><strong>零误触：</strong>广告按钮与继续按钮永远分开两端，无倒计时自动跳广告。</li>
+    </ul>
+
+    <h3>IAA 点位（克制：只保留动机最强的三个）</h3>
+    <div class="tablewrap"><table>
+      <tr><th>点位</th><th>触发时机</th><th>玩家动机</th></tr>
+      <tr><td><strong>转运重摇</strong></td><td>开出藏尸箱的瞬间</td><td><span class="pill red">极强</span> 损失厌恶，情绪顶点——广告即玩法</td></tr>
+      <tr><td><strong>原地复活 + 保留全部</strong></td><td>阵亡结算前</td><td><span class="pill red">极强</span> 本关开的宝贝就在眼前</td></tr>
+      <tr><td><strong>关底大箱 ×2</strong></td><td>S/A 评级结算页</td><td><span class="pill gold">强</span> 评级越高越舍不得</td></tr>
+    </table></div>
+    <p>就这三个，遵守广告三原则，其余场景一律干净。任何进一步的变现设计（若做）统一后置到玩法数据验证之后再议，唯一预先立下的红线：<strong>不做付费开箱</strong>。本方案的重心是把游戏做好玩——好玩本身就是最大的商业化。</p>
+  </section>
+
+  <!-- ================= 09 传播与社交 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">09</span><h2>传播与社交（素材即玩法）</h2></div>
+    <p class="lede">这类产品的生死在素材。本方案的三个机制天然产出三类爆款脚本：</p>
+    <div class="twocol">
+      <div class="card">
+        <h4>🎬 翻车流：《连翻 10 箱全是尸》</h4>
+        <p>贪婪值拉到"梭哈"，连续开箱全翻车，婆婆被丧尸追着满楼跑。</p>
+        <p class="verdict good">情绪点：幸灾乐祸 + "我上我也贪" → 评论区晒战绩</p>
+      </div>
+      <div class="card">
+        <h4>🎬 赌神流：《梭哈开出传说唢呐》</h4>
+        <p>45% 藏尸箱率下手抖开箱，金光炸屏，唢呐超度 BOSS 全场奏乐。</p>
+        <p class="verdict good">情绪点：赌徒快感 + 猎奇武器 → 模仿挑战</p>
+      </div>
+      <div class="card">
+        <h4>🎬 技术流：《0.5 秒识破藏尸箱》</h4>
+        <p>慢放"箱缝哈气"破绽，教学向切片，评论区吵"到底怎么看出来的"。</p>
+        <p class="verdict good">情绪点：涨知识 + 优越感 → 高完播教学位</p>
+      </div>
+    </div>
+
+    <h3>社交攀比系统（V1.3 扩展）</h3>
+    <p>四条设计原则：<strong>攀比要够得着</strong>（熟人和同段位才扎心）、<strong>炫耀要有载体</strong>（称号与战报）、<strong>求助要有尊严</strong>（互利而非乞讨）、<strong>分享绝不做门槛</strong>（合规红线）。</p>
+
+    <h4 style="font-size:15.5px;margin:22px 0 8px">① 榜单矩阵：让每个人都有"差一名"的对象</h4>
+    <ul>
+      <li><strong>好友榜（核心）：</strong>最远关卡 / 镇尸塔层数 / 本周贪婪连胜三个维度。首屏常驻提示<em>"你的 45 个抖音好友在玩，你排第 12"</em>——熟人之间差一名，才是真正的重开发动机。</li>
+      <li><strong>省份榜：</strong>为家乡开箱的地域荣誉感——《羊了个羊》验证过的模式，具体落地细则见下方展开。</li>
+      <li><strong>周一清零：</strong>所有榜单每周重置，人人每周都有翻身机会，防止榜单固化后中尾部玩家躺平弃赛。</li>
+      <li><strong>无好友兜底：</strong>结算页始终显示"超过了全国 87% 的冒险家"——没有好友在玩的新玩家，也要有攀比对象。</li>
+    </ul>
+
+    <h4 style="font-size:15.5px;margin:22px 0 8px">①-附 省份榜的具体做法（V2.0 展开）</h4>
+    <p><strong>归属判定：</strong>首次进入按请求 IP 解析到省级（服务端判定，不需要任何敏感权限授权）；允许玩家手动改一次"为家乡而战"（异地打工人的情感刚需，"人在深圳，心系湖南"），改后锁定 30 天，防反复横跳蹭榜。</p>
+    <p><strong>比什么——双榜制，避免"人口大省永远赢"：</strong></p>
+    <ul>
+      <li><strong>总力榜：</strong>本周全省开箱总数。直观热闹，是氛围担当——大省天然强势没关系，它的职责是参与感，不是公平；</li>
+      <li><strong>欧气榜：</strong>全省真箱率（开出真箱数 ÷ 总开箱数）。纯概率统计、与人口彻底无关，人人平等；而且自带梗体质——<em>"广东人今天又是全国最非"</em>每天都能上评论区，这是省份榜真正的传播引擎。</li>
+    </ul>
+    <p><strong>玩家侧呈现：</strong>结算页一行小字"+37 已计入河南省"；省内个人榜只显示前 100 名 + "你在全省第 88 位"；每周随机配对一场<strong>宿敌省对决</strong>（如湖南 vs 湖北拼周开箱数），周五全服广播胜负并给获胜省全员发一个小红包箱。<em>分寸红线：只调侃欧非运气，绝不做任何地域素质类文案。</em></p>
+    <p><strong>技术实现（成本近似为零，不空跑服务器）：</strong>客户端本地累计，<strong>关卡结算时一次性上报</strong>，无任何实时长连接；服务端只维护 34 个省级计数器（Redis INCR 级别的开销）；全国榜每 5 分钟聚合成一份静态 JSON 挂 CDN 下发——十万人看榜和一千万人看榜，服务端成本几乎一样；省内个人榜每省一个按周过期的有序集合，只存当周活跃者。<strong>防刷：</strong>结算上报附带单局摘要（用时、总伤害、开箱数）做合理性校验，异常数据不入榜、只入库观察。</p>
+
+    <h4 style="font-size:15.5px;margin:22px 0 8px">② 互发链接 = 问候：链接必须承载内容</h4>
+    <ul>
+      <li><strong>挑战书：</strong>通关后一键把"本关地图种子 + 我的成绩"打包成链接。好友点开进入<em>同一张图、同一批箱子</em>，打完弹对比战报（你 47 秒无伤 vs 他 52 秒翻车 2 次）——"同题竞技"让互发链接有了掰手腕的实质内容，这是《抓大鹅》链接问候的进化版。</li>
+      <li><strong>帮开一箱：</strong>卡关时可发"求助箱"链接，好友点进来替你开一个箱：开出宝贝双方都拿奖励；开出藏尸箱则两人的战报卡各记一笔"损友现场"——把求助做成互利 + 搞笑素材，发出去不丢人，点进来有便宜。</li>
+      <li><strong>战报卡：</strong>翻车（"连翻 7 箱全是尸"）或高光（"梭哈开出传说"）自动生成分享图，附 15 秒回放链接。</li>
+    </ul>
+
+    <h4 style="font-size:15.5px;margin:22px 0 8px">③ 炫耀的载体：称号即梗</h4>
+    <ul>
+      <li><strong>称号挂在榜单头像旁：</strong>赌神（贪婪连胜 ×10）、铁公鸡（全程不开一箱通关）、天选之子（安分档连开 26 真箱，V4.1 由 20 上调）、非酋本酋（周翻车榜第一）——<em>负面荣誉也是荣誉</em>，符合沙雕调性，称号本身就是评论区的话题。</li>
+      <li><strong>每周五"全服之最"广播：</strong>最欧、最惨、最快、最铁公鸡四项，各发限定头像框——给普通玩家造"上电视"的期待。</li>
+    </ul>
+
+    <h4 style="font-size:15.5px;margin:22px 0 8px">④ 抖音特有通道：微信没有的牌</h4>
+    <ul>
+      <li><strong>一键发抖音：</strong>战报卡 + 高光回放直接合成 15 秒竖屏视频发布，自动带 #丧尸退散 话题——内容场景是抖音小游戏 140% 增速的来源，这条通道必须吃透。</li>
+      <li><strong>直播对垒预留：</strong>主播发起"全民同种子挑战"，观众打同一张图刷主播成绩，礼物榜与开箱榜联动（P2 接入）。</li>
+    </ul>
+
+    <div class="callout">
+      <div class="cap">合规红线</div>
+      <p>所有社交功能只给<strong>增益</strong>，绝不做<strong>进度门槛</strong>——不做"分享才能复活/继续"（平台明令限制诱导分享，《羊了个羊》被约谈是前车之鉴）。分享的动机永远来自"想炫、想笑、想赢"，而不是"被逼"。</p>
+    </div>
+
+    <h3>UGC 回路</h3>
+    <ul>
+      <li><strong>素材=实机承诺：</strong>所有投放素材必须是实机录屏——虚假素材是本品类 315 投诉重灾区，反着做就是口碑差异点，直接写进版署送审材料与广告审核 SOP。</li>
+      <li><strong>评论区反哺关卡：</strong>每周把社区点赞最高的名场面（某个离谱翻车/极限读秒）复刻成一个限时"名场面挑战关"，关卡命名致敬原作者——评论区不只是舆情，是免费的关卡创意管线。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 10 MVP ================= -->
+  <section>
+    <div class="sec-head"><span class="no">10</span><h2>MVP 与迭代路线</h2></div>
+    <div class="tablewrap"><table>
+      <tr><th>阶段</th><th>范围</th><th>验证目标</th></tr>
+      <tr><td><strong>P0 · 核心验证</strong><span class="sub">先做网页 Demo</span></td><td>砸怪 + 完美开箱（蓄力金区）+ 连击狂热 + 贪婪值 + 藏尸箱 + 武器永久升级 + Juice 全套 + 第 1 章前 5 关</td><td>"开不开箱"是否上头；爽感指标：单局重开率、完美开箱参与率、连击狂热触发率</td></tr>
+      <tr><td><strong>P1 · 完整闯关</strong></td><td>强化词条、岔路、精英与 BOSS、评级结算、IAA 五点位、第 1 章全 10 关；战报卡 + 好友榜；角色人设与口头禅上线（绿豆引导）</td><td>广告点位 eCPM 表现、素材 CTR 测试、战报卡分享率</td></tr>
+      <tr><td><strong>P2 · 留存长线</strong></td><td>图鉴 / 杂物间 / 神秘商人 / 镇尸塔 / 每日突变关 / 第 2–3 章；省份榜、挑战书、帮开一箱、一键发抖音；表情包发布与赛季叙事框架</td><td>D7 留存、社交裂变系数（K 值）</td></tr>
+    </table></div>
+
+    <h3>风险与对策</h3>
+    <div class="tablewrap"><table>
+      <tr><th>风险</th><th>对策</th></tr>
+      <tr><td>决策变多 → 破坏"无脑爽"</td><td>双层架构兜底：轻玩家只做"开不开箱"一个决策（快速点开、不蓄力）也能通关全程；决策加速上限锁 1.5 倍，轻玩家永远推得动</td></tr>
+      <tr><td>藏尸箱惩罚引发弃游</td><td>翻车设计成"热闹的麻烦"而非死亡；转运广告永远在场兜底</td></tr>
+      <tr><td>同类跟进换皮</td><td>护城河放在"读箱破绽 + 词条协同池"的内容量上，持续每周上新法器</td></tr>
+      <tr><td>数值后期崩坏</td><td>三乘区分离设计，任一乘区超模可单独收敛，不推倒重来</td></tr>
+      <tr><td>诱导消费 / 未保投诉（品类投诉重灾区）</td><td>后期接内购时全部明码标价、不做信息差定价梯度；接入平台未成年防沉迷与退款通道；广告三原则写进上线检查清单</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ================= 11 性能与工程原则 ================= -->
+  <section>
+    <div class="sec-head"><span class="no">11</span><h2>性能、并发与内存工程原则</h2></div>
+    <p class="lede">前 10 节回答"好不好玩、算得对不对"，这一节回答"跑起来会不会卡、会不会崩、会不会把服务器打挂"——目标用户里 30–45 岁那批人手里的机型偏中低端，容错空间比想象中小得多。</p>
+
+    <h3>客户端性能预算：Juice 特效要分级，不是全开或全关</h3>
+    <p>03 节的 Juice 清单（金币吸附弧线、打击顿帧、处决慢镜、震屏分级、伤害数字堆叠爆字、贪婪值满档金光呼吸）全部是同屏视觉负载，热身/箱区阶段同屏可能同时有多只丧尸+弹幕+粒子+UI 动画，中低端安卓机型很容易掉帧——而战斗节奏（连击判定、完美开箱蓄力窗口）本身依赖帧率稳定，掉帧不只是画面卡，是直接破坏手感。</p>
+    <div class="tablewrap"><table>
+      <tr><th>特效分级</th><th>包含内容</th><th>低端机降级策略</th></tr>
+      <tr><td><strong>核心反馈层（不可降级）</strong></td><td>打击顿帧、命中判定粒子、伤害数字、完美开箱指针</td><td>无论机型强弱都保留——这些是"手感"本身，砍了等于砍了玩法</td></tr>
+      <tr><td><strong>强化反馈层（可简化）</strong></td><td>处决慢镜、震屏、连击狂热屏幕描边</td><td>低端机缩短慢镜时长/降低震屏强度，但保留"有反馈"这件事，不整体砍掉</td></tr>
+      <tr><td><strong>氛围层（可关闭）</strong></td><td>贪婪值满档金光呼吸、背景粒子、非战斗时的环境动效</td><td>低端机第一个关闭，对可玩性零影响</td></tr>
+    </table></div>
+    <p>启动时跑一次轻量机型评估（或直接读设备内存/GPU 分级信息），据此选定特效档位，而不是等玩家自己去设置里调——大字大按钮的适老化原则同样适用于这里：低端机用户不该被要求先看懂一个图形设置菜单才能流畅游戏。</p>
+
+    <h3>内存管理三条硬规则</h3>
+    <p>下面这个数字来自实际测算，不是危言耸听：镇尸塔是无尽模式，一次挂机爬塔 2 小时按 12 秒/层的基础节奏（对照 07 节 TTK 模型）能爬约 <strong>600 层</strong>，每层产生约 26 个瞬时视觉对象（丧尸精灵、命中粒子、伤害数字、掉落物、金币动画），<strong>若不做对象池化，2 小时内可能累积 1.5 万+个对象</strong>；哪怕每个对象只是持有一次性的纹理/音频引用没有及时释放，导致底层资源无法被垃圾回收，200~800MB 常驻内存的量级在几十分钟内就能触及——而中低端安卓机型留给一个小游戏 WebView 的可用内存通常只有 150~300MB。这不是极端情况，是"无尽模式+不做内存管理"的必然结果。</p>
+    <ol>
+      <li><strong>高频对象必须池化：</strong>丧尸精灵、粒子特效、伤害数字、掉落物、金币吸附动画——所有会被反复创建/销毁的视觉对象走对象池，复用而非 new/destroy。这条对镇尸塔无尽模式是硬性要求，对普通关卡（有限时长）是最佳实践。</li>
+      <li><strong>资源按章节分包，非当前章节及时卸载：</strong>5 个章节 + 赛季更新内容（09 节"每周上新法器"）不能一次性全部常驻内存；只保留"当前章节 + 相邻章节"的美术/音频资源，切章节时释放旧资源。法器库会随运营时间线性增长，这条规则决定了它是"可持续增长的内容库"还是"迟早爆内存的定时炸弹"。</li>
+      <li><strong>长会话状态要做"滚动窗口"而非无限累加：</strong>镇尸塔的连击历史、战斗日志、逐层战报只保留当前层 + 最近若干层，更早的聚合成汇总数字或直接丢弃——玩家需要的是"我爬到第几层、拿了多少奖励"的汇总信息，不需要每一层的完整历史留在内存里。</li>
+    </ol>
+
+    <h3>服务端并发：非实时化优先</h3>
+    <p>09 节省份榜的技术方案（客户端本地累计、结算时一次性上报、服务端只维护省级计数器、每 5 分钟聚合成静态 JSON 挂 CDN）本质上是一条可以复用的原则：<strong>把"每次读取都要查一遍最新数据"变成"定期批量聚合、大家读缓存"</strong>，用延迟换并发容量，十万人看和一千万人看成本几乎一样。这条原则应该系统性地推广到所有排行榜/共享状态类功能，而不是只有省份榜一个特例：</p>
+    <div class="tablewrap"><table>
+      <tr><th>系统</th><th>并发风险点</th><th>非实时化处理方式</th></tr>
+      <tr><td>省份榜（已设计）</td><td>全国玩家共读同一份榜单</td><td>结算式上报 + 5 分钟聚合 CDN，无实时连接（09 节原文）</td></tr>
+      <tr><td>好友榜</td><td>好友关系图查询 + 排名计算</td><td>同样走结算式上报；好友榜按用户分片缓存，只在该用户的好友圈变化或自己结算时才重新计算，不做全局实时排序</td></tr>
+      <tr><td>镇尸塔周榜</td><td>无尽爬塔意味着排名随时可能变化，若做成实时榜单等于每次战斗都要写一次全局排名</td><td>爬塔战斗过程完全本地计算，只在"退出/新纪录"时上报一次层数，周榜同样走定期聚合，不追求排名的秒级实时性</td></tr>
+      <tr><td>每日突变关规则下发</td><td>全服玩家在同一时间窗口读取同一份"今日规则"</td><td>典型的"一份配置、海量读取"场景，规则本身是静态 JSON，直接挂 CDN 下发，不打后端接口，服务端只需要每天更新一次这份配置文件</td></tr>
+      <tr><td>拐爷商店每日刷新</td><td>同上，全服同一份限时商品配置</td><td>同上，CDN 静态配置，不做实时库存扣减类的强一致性设计（本来就没有"抢购"场景）</td></tr>
+    </table></div>
+    <p>唯一需要"实时"的地方是玩家触发的单点操作（看广告转运、复活、开大箱×2）——这些是低频、用户主动、单用户级别的请求，不构成并发热点，只需要常规的接口限流防刷（防止脚本刷复活/转运薅广告激励），不需要为此引入长连接或特殊架构。</p>
+
+    <h3>流量脉冲：这类产品最大的并发风险不是稳态，是爆量瞬间</h3>
+    <p>01 节调研已经指出这类内容驱动型产品的特点——一条素材/一场直播就可能带来数量级跃升的瞬时流量（参照调研中《抓大鹅》春节期间 DAU 破千万的先例）。09 节设计的"一键发抖音"+"挑战书"+"帮开一箱"机制，其社交属性决定了流量增长不是平稳曲线，而是脉冲式的：</p>
+    <ul>
+      <li><strong>登录/首包下载链路要能弹性扩容：</strong>爆量时刻涌入的主要是新玩家，首次加载/登录接口和 CDN 静态资源分发是承压第一线，需要具备快速水平扩容能力；</li>
+      <li><strong>核心玩法（战斗/开箱）完全客户端计算，不依赖服务端实时参与</strong>——这是 V2.0 就定下的"结算式上报"架构红线的直接收益：脉冲流量冲击的是登录和结算接口，不会冲击战斗过程本身，爆量时"游戏能不能玩"和"榜单/社交数据更不更新及时"是两件可以分开降级的事；</li>
+      <li><strong>降级预案：</strong>极端流量下，非核心的社交/榜单类接口（好友榜刷新、战报卡云端生成）可以临时降低刷新频率或短暂排队，但登录、战斗结算、广告触发这三条核心链路必须保持可用——这个优先级顺序应该写进上线前的压测预案。</li>
+    </ul>
+
+    <div class="callout">
+      <div class="cap">和已有设计的关系</div>
+      <p>这一节不是新加了一套架构，而是把 V2.0"结算式上报、不空跑服务器"和 09 节省份榜的技术方案里已经蕴含的正确直觉，提炼成全系统统一遵守的工程原则，并且量化指出了当前设计里唯一一个真正的高风险点——镇尸塔无尽模式的内存增长——补上对应的硬性规则。P0 阶段做网页 Demo 时，对象池化和资源分包这两条建议从第一行代码就按此执行，比后期重构省事得多。</p>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    调研支撑：抖音小游戏 2026 白皮书（DAU 破亿、IAA 收入同比 +80%）；畅销榜 76% 为轻度品类；《弓箭传说》《弹壳特攻队》验证的休闲肉鸽化路径；TapTap 评价与媒体报道中的玩家口碑（广告、卡关、虚假素材为差评三大来源；near-miss 与社交榜为上头两大来源）；行业数值设计共识（反馈切碎与决策密度决定留存）。详细来源见对话中的调研环节。<br>
+    本方案为 V4.2 评审稿（末世收租世界观 · 无挂机 · 爽感优先 · 变现后置 · 数值可验证 · 性能与并发有预案）——确认方向后可直接进入 P0 网页 Demo 开发。
+  </footer>
+</div>
